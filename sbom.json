@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-13T00:22:47Z",
+  "generated": "2026-12-20T19:26:40Z",
   "image": "audiobookshelf",
   "tags": {
     "latest": {
-      "app_version": "2.39.0",
+      "app_version": "3.0.0",
       "arch": "amd64",
-      "generated": "2026-12-13T00:21:48Z",
+      "generated": "2026-12-20T19:25:23Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -316,7 +316,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -331,7 +331,7 @@
               "MIT"
             ],
             "name": "corepack",
-            "version": "0.36.0"
+            "version": "0.37.0"
           },
           {
             "licenses": [
@@ -430,7 +430,7 @@
               "GPLv3+"
             ],
             "name": "glslang",
-            "version": "16.7.0"
+            "version": "16.7.0_1"
           },
           {
             "licenses": [
@@ -487,11 +487,10 @@
           },
           {
             "licenses": [
-              "MIT",
-              "GPLv2+"
+              "GPL-2.0-or-later"
             ],
             "name": "hwdata",
-            "version": "0.413,1"
+            "version": "0.414,1"
           },
           {
             "licenses": [
@@ -536,7 +535,7 @@
               "LGPL20+"
             ],
             "name": "lame",
-            "version": "4.0_1"
+            "version": "4.1"
           },
           {
             "licenses": [
@@ -550,7 +549,7 @@
               "APACHE20"
             ],
             "name": "lerc",
-            "version": "4.3.0"
+            "version": "4.3.1"
           },
           {
             "licenses": [
@@ -691,7 +690,7 @@
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.2"
+            "version": "3.8.3"
           },
           {
             "licenses": [
@@ -699,7 +698,7 @@
               "APACHE20"
             ],
             "name": "libglvnd",
-            "version": "1.7.0"
+            "version": "1.7.1"
           },
           {
             "licenses": [
@@ -784,7 +783,7 @@
               "LGPL20"
             ],
             "name": "librsvg2-rust",
-            "version": "2.63.4_1"
+            "version": "2.63.4_2"
           },
           {
             "licenses": [
@@ -907,7 +906,7 @@
               "MIT"
             ],
             "name": "llhttp",
-            "version": "9.4.4_1"
+            "version": "9.5.0"
           },
           {
             "licenses": [
@@ -964,7 +963,7 @@
               "MIT"
             ],
             "name": "node24",
-            "version": "24.23.0"
+            "version": "24.24.0"
           },
           {
             "licenses": [
@@ -1013,7 +1012,7 @@
               "LGPL21+"
             ],
             "name": "pango",
-            "version": "1.58.2_1"
+            "version": "1.59.0"
           },
           {
             "licenses": [
@@ -1070,7 +1069,7 @@
               "APACHE20"
             ],
             "name": "py312-packaging",
-            "version": "26.3"
+            "version": "26.4"
           },
           {
             "licenses": [
@@ -1091,7 +1090,7 @@
               "APACHE20"
             ],
             "name": "shaderc",
-            "version": "2026.4_2"
+            "version": "2026.5"
           },
           {
             "licenses": [
@@ -1106,21 +1105,21 @@
               "APACHE20"
             ],
             "name": "simdjson",
-            "version": "5.1.1"
+            "version": "5.4.1"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "spirv-tools",
-            "version": "2026.4"
+            "version": "2026.5"
           },
           {
             "licenses": [
               "PD"
             ],
             "name": "sqlite3",
-            "version": "3.54.1_1,1"
+            "version": "3.55.0,1"
           },
           {
             "licenses": [
@@ -1207,16 +1206,46 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.6.0"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
         "java": [],
         "node": [
           {
+            "name": "@babel/runtime",
+            "purl": "",
+            "version": "7.27.0"
+          },
+          {
+            "name": "@edge-runtime/cookies",
+            "purl": "",
+            "version": "6.0.0"
+          },
+          {
+            "name": "@edge-runtime/ponyfill",
+            "purl": "",
+            "version": "4.0.0"
+          },
+          {
+            "name": "@edge-runtime/primitives",
+            "purl": "",
+            "version": "6.0.0"
+          },
+          {
+            "name": "@next/env",
+            "purl": "",
+            "version": "16.4.5"
+          },
+          {
             "name": "@socket.io/component-emitter",
             "purl": "",
             "version": "3.1.0"
+          },
+          {
+            "name": "@swc/helpers",
+            "purl": "",
+            "version": "0.5.23"
           },
           {
             "name": "@types/cookie",
@@ -1266,7 +1295,12 @@
           {
             "name": "audiobookshelf",
             "purl": "",
-            "version": "2.39.0"
+            "version": "3.0.0"
+          },
+          {
+            "name": "audiobookshelf-client-react",
+            "purl": "",
+            "version": "1.0.1"
           },
           {
             "name": "axios",
@@ -1329,6 +1363,11 @@
             "version": "1.1.4"
           },
           {
+            "name": "client-only",
+            "purl": "",
+            "version": "0.0.1"
+          },
+          {
             "name": "combined-stream",
             "purl": "",
             "version": "1.0.8"
@@ -1361,7 +1400,7 @@
           {
             "name": "corepack",
             "purl": "",
-            "version": "0.36.0"
+            "version": "0.37.0"
           },
           {
             "name": "cors",
@@ -1744,6 +1783,11 @@
             "version": "2.0.0"
           },
           {
+            "name": "nanoid",
+            "purl": "",
+            "version": "3.3.19"
+          },
+          {
             "name": "napi-build-utils",
             "purl": "",
             "version": "2.0.0"
@@ -1752,6 +1796,11 @@
             "name": "negotiator",
             "purl": "",
             "version": "0.6.3"
+          },
+          {
+            "name": "next",
+            "purl": "",
+            "version": "16.4.5"
           },
           {
             "name": "node-abi",
@@ -1854,6 +1903,16 @@
             "version": "2.6.1"
           },
           {
+            "name": "picocolors",
+            "purl": "",
+            "version": "1.1.1"
+          },
+          {
+            "name": "postcss",
+            "purl": "",
+            "version": "8.5.28"
+          },
+          {
             "name": "prebuild-install",
             "purl": "",
             "version": "7.1.3"
@@ -1894,9 +1953,29 @@
             "version": "1.2.8"
           },
           {
+            "name": "react",
+            "purl": "",
+            "version": "19.2.6"
+          },
+          {
+            "name": "react-dom",
+            "purl": "",
+            "version": "19.2.6"
+          },
+          {
+            "name": "react-is",
+            "purl": "",
+            "version": "19.3.0-canary-278794d7-20261002"
+          },
+          {
             "name": "readable-stream",
             "purl": "",
             "version": "3.6.2"
+          },
+          {
+            "name": "regenerator-runtime",
+            "purl": "",
+            "version": "0.13.4"
           },
           {
             "name": "retry-as-promised",
@@ -1979,6 +2058,11 @@
             "version": "4.2.4"
           },
           {
+            "name": "source-map-js",
+            "purl": "",
+            "version": "1.2.2"
+          },
+          {
             "name": "sqlite3",
             "purl": "",
             "version": "5.1.7"
@@ -2002,6 +2086,11 @@
             "name": "strip-json-comments",
             "purl": "",
             "version": "2.0.1"
+          },
+          {
+            "name": "styled-jsx",
+            "purl": "",
+            "version": "5.1.6"
           },
           {
             "name": "tar",
@@ -2042,6 +2131,11 @@
             "name": "uid-safe",
             "purl": "",
             "version": "2.1.5"
+          },
+          {
+            "name": "undici",
+            "purl": "",
+            "version": "8.14.0"
           },
           {
             "name": "undici-types",
@@ -2119,7 +2213,7 @@
           {
             "name": "packaging",
             "purl": "",
-            "version": "26.3"
+            "version": "26.4"
           }
         ],
         "ruby": [],
@@ -2131,12 +2225,12 @@
         "freebsd": 167,
         "go": 0,
         "java": 0,
-        "node": 179,
+        "node": 198,
         "php": 0,
         "python": 2,
         "ruby": 0,
         "rust": 0,
-        "total": 348
+        "total": 367
       }
     }
   }
