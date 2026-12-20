@@ -7,9 +7,10 @@ export PORT="${PORT:-13378}"
 export CONFIG_PATH=/config
 export METADATA_PATH=/metadata
 export SOURCE=docker
+export REACT_CLIENT_PATH="${REACT_CLIENT_PATH:-/app/client-react}"
 # set by the image; libnusqlite3 now comes from the port at /usr/local/lib
 export NUSQLITE3_DIR="${NUSQLITE3_DIR:-/usr/local/lib}"
 export NUSQLITE3_PATH="${NUSQLITE3_PATH:-${NUSQLITE3_DIR}/libnusqlite3}"
 
 cd /app
-exec /usr/local/bin/node index.js
+exec /usr/local/bin/node dist-server/index.js

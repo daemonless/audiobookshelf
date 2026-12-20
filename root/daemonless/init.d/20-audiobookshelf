@@ -1,0 +1,6 @@
+#!/bin/sh
+# /metadata belongs to bsd (as non-root, the runtime owns it).
+mkdir -p /metadata
+if [ "$(id -u)" = 0 ]; then
+    chown -R bsd:bsd /metadata
+fi
