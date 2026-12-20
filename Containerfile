@@ -6,7 +6,7 @@
 
 # syntax=docker/dockerfile:1
 # Audiobookshelf - Self-hosted audiobook and podcast server
-# Two build stages: client (Nuxt), server (Node.js)
+# Two build stages: client-react runtime fetch, server (TypeScript + native sqlite3)
 
 # 15.1-latest: libnusqlite3 is only packaged in the latest branch
 ARG BASE_VERSION=15.1-latest
@@ -15,16 +15,15 @@ ARG NUSQLITE3_DIR="/usr/local/lib"
 # sqlite3_load_extension appends .so automatically — omit it here
 ARG NUSQLITE3_PATH="${NUSQLITE3_DIR}/libnusqlite3"
 
-### STAGE 1: Build client (Nuxt/Vue) ###
+### STAGE 1: Fetch pinned React client runtime ###
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION} AS build-client
 
 RUN pkg update && pkg install -y \
-    node24 npm-node24 \
+    node24 \
     ca_root_nss \
     && pkg clean -ay
 
 ENV PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
-ENV NODE_OPTIONS="--max-old-space-size=2048"
 
 RUN ABS_VERSION=$(fetch -qo - "https://api.github.com/repos/advplyr/audiobookshelf/releases/latest" | jq -r '.tag_name') && \
     echo "Building audiobookshelf ${ABS_VERSION}" && \
@@ -33,8 +32,8 @@ RUN ABS_VERSION=$(fetch -qo - "https://api.github.com/repos/advplyr/audiobookshe
     tar xzf - -C /build/abs --strip-components=1 && \
     echo "${ABS_VERSION#v}" > /app/version
 
-WORKDIR /build/abs/client
-RUN npm ci && npm run generate
+WORKDIR /build/abs
+RUN node scripts/fetch-client-react-runtime.js --out /out/client-react
 
 ### STAGE 2: Build server (Node.js + native sqlite3) ###
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION} AS build-server
@@ -66,9 +65,13 @@ RUN if grep -q 'extraData->>"authOpenIDSub"' server/models/User.js; then \
     fi && \
     ! grep -rqE -e '->>?"' -e '"\$\.' server --include='*.js'
 
-# npm 12 blocks install scripts until approved, so `npm rebuild` silently
-# builds nothing. Approve sqlite3 explicitly, then check the artifact.
-RUN npm install --omit=dev --omit=optional --ignore-scripts && \
+# Compile TypeScript server into dist-server/, then replace node_modules with
+# production deps + native sqlite3. npm 12 blocks install scripts until
+# approved, so approve sqlite3 explicitly and verify the built addon.
+RUN npm ci --include=dev --ignore-scripts && \
+    npm run build:server && \
+    rm -rf node_modules && \
+    npm ci --omit=dev --omit=optional --ignore-scripts && \
     npm install-scripts approve sqlite3 && \
     npm rebuild sqlite3 && \
     test -f node_modules/sqlite3/build/Release/node_sqlite3.node
@@ -90,6 +93,7 @@ ENV PORT=13378
 ENV CONFIG_PATH=/config
 ENV METADATA_PATH=/metadata
 ENV SOURCE=docker
+ENV REACT_CLIENT_PATH=/app/client-react
 ENV NUSQLITE3_DIR=${NUSQLITE3_DIR}
 ENV NUSQLITE3_PATH=${NUSQLITE3_PATH}
 
@@ -119,18 +123,20 @@ RUN pkg-slim enable && \
 
 # Application
 WORKDIR /app
-COPY --from=build-server --chown=bsd:bsd /build/abs/index.js /build/abs/package.json /app/
-COPY --from=build-server --chown=bsd:bsd /build/abs/server /app/server
+COPY --from=build-server --chown=bsd:bsd /build/abs/package.json /app/
+COPY --from=build-server --chown=bsd:bsd /build/abs/dist-server /app/dist-server
 COPY --from=build-server --chown=bsd:bsd /build/abs/node_modules /app/node_modules
-COPY --from=build-client --chown=bsd:bsd /build/abs/client/dist /app/client/dist
+COPY --from=build-client --chown=bsd:bsd /out/client-react /app/client-react
 COPY --from=build-client --chown=bsd:bsd /app/version /app/version
 
-# npm's build-time perms leave /app files 600/700; a+rX makes them readable at any PUID
+# npm's build-time perms leave /app files 600/700; a+rX makes them readable at any PUID.
+# client-react/.next must be writable at runtime (startup rewrites base-path + Next cache).
 RUN mkdir -p /config /metadata && chown bsd:bsd /config /metadata /app && \
-    chmod -R a+rX /app
+    chmod -R a+rX /app && \
+    chmod -R a+rwX /app/client-react/.next
 
 COPY root/ /
-RUN chmod +x /daemonless/libexec/audiobookshelf
+RUN chmod +x /daemonless/libexec/audiobookshelf /daemonless/init.d/*
 
 CMD ["/daemonless/libexec/audiobookshelf"]
 
