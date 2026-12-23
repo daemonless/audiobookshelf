@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-20T19:26:40Z",
+  "generated": "2026-12-23T14:45:18Z",
   "image": "audiobookshelf",
   "tags": {
     "latest": {
-      "app_version": "3.0.0",
+      "app_version": "3.0.1",
       "arch": "amd64",
-      "generated": "2026-12-20T19:25:23Z",
+      "generated": "2026-12-23T14:44:26Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -769,7 +769,7 @@
               "MIT"
             ],
             "name": "libpciaccess",
-            "version": "0.19"
+            "version": "0.19.1"
           },
           {
             "licenses": [
@@ -963,7 +963,7 @@
               "MIT"
             ],
             "name": "node24",
-            "version": "24.24.0"
+            "version": "24.24.0_1"
           },
           {
             "licenses": [
@@ -1019,7 +1019,7 @@
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49_1"
+            "version": "10.50"
           },
           {
             "licenses": [
@@ -1105,7 +1105,7 @@
               "APACHE20"
             ],
             "name": "simdjson",
-            "version": "5.4.1"
+            "version": "5.5.0"
           },
           {
             "licenses": [
@@ -1295,12 +1295,12 @@
           {
             "name": "audiobookshelf",
             "purl": "",
-            "version": "3.0.0"
+            "version": "3.0.1"
           },
           {
             "name": "audiobookshelf-client-react",
             "purl": "",
-            "version": "1.0.1"
+            "version": "1.1.0"
           },
           {
             "name": "axios",
