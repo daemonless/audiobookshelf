@@ -8,8 +8,8 @@
 # Audiobookshelf - Self-hosted audiobook and podcast server
 # Two build stages: client-react runtime fetch, server (TypeScript + native sqlite3)
 
-# 15.1-latest: libnusqlite3 is only packaged in the latest branch
-ARG BASE_VERSION=15.1-latest
+# 15-latest: libnusqlite3 is only packaged in the latest branch
+ARG BASE_VERSION=15-latest
 
 ARG NUSQLITE3_DIR="/usr/local/lib"
 # sqlite3_load_extension appends .so automatically — omit it here
@@ -25,7 +25,8 @@ RUN pkg update && pkg install -y \
 
 ENV PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
 
-RUN ABS_VERSION=$(fetch -qo - "https://api.github.com/repos/advplyr/audiobookshelf/releases/latest" | jq -r '.tag_name') && \
+RUN --mount=type=secret,id=github_token \
+    ABS_VERSION=$(daemonless fetch --jq '.tag_name' "https://api.github.com/repos/advplyr/audiobookshelf/releases/latest") && \
     echo "Building audiobookshelf ${ABS_VERSION}" && \
     mkdir -p /build/abs /app && \
     fetch -qo - "https://github.com/advplyr/audiobookshelf/archive/refs/tags/${ABS_VERSION}.tar.gz" | \
@@ -51,7 +52,8 @@ RUN ln -sf /usr/bin/clang /usr/bin/cc && \
 ENV PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
 ENV NODE_OPTIONS="--max-old-space-size=2048"
 
-RUN ABS_VERSION=$(fetch -qo - "https://api.github.com/repos/advplyr/audiobookshelf/releases/latest" | jq -r '.tag_name') && \
+RUN --mount=type=secret,id=github_token \
+    ABS_VERSION=$(daemonless fetch --jq '.tag_name' "https://api.github.com/repos/advplyr/audiobookshelf/releases/latest") && \
     mkdir -p /build/abs && \
     fetch -qo - "https://github.com/advplyr/audiobookshelf/archive/refs/tags/${ABS_VERSION}.tar.gz" | \
     tar xzf - -C /build/abs --strip-components=1
@@ -105,7 +107,7 @@ LABEL org.opencontainers.image.title="Audiobookshelf" \
       org.opencontainers.image.licenses="GPL-3.0" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Media Servers" \
+      io.daemonless.category="Media & Photos" \
       io.daemonless.port="13378" \
       io.daemonless.volumes="/config,/metadata,/audiobooks" \
       io.daemonless.upstream-mode="source" \
